@@ -1,3 +1,4 @@
+tensorflow/lite/tools/pip_package/gen
 .DS_Store
 .ipynb_checkpoints
 node_modules

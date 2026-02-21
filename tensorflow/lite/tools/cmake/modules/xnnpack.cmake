@@ -19,11 +19,18 @@ endif()
 
 include(OverridableFetchContent)
 
+if(DEFINED ENV{XNNPACK_GIT_TAG})
+  set(XNNPACK_GIT_TAG "$ENV{XNNPACK_GIT_TAG}")
+else()
+  # Sync with tensorflow/workspace2.bzl
+  set(XNNPACK_GIT_TAG "69149ecd8f06bf11fa126bf3bf83a27afcda920a")
+endif()
+
 OverridableFetchContent_Declare(
   xnnpack
   GIT_REPOSITORY https://github.com/google/XNNPACK
   # Sync with tensorflow/workspace2.bzl
-  GIT_TAG b66e1d7bf428c61e8d454e3f90c50b88d688c3f5
+  GIT_TAG ${XNNPACK_GIT_TAG}
   GIT_PROGRESS TRUE
   PREFIX "${CMAKE_BINARY_DIR}"
   SOURCE_DIR "${CMAKE_BINARY_DIR}/xnnpack"
