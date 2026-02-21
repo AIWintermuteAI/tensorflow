@@ -19,11 +19,18 @@ endif()
 
 include(OverridableFetchContent)
 
+set(
+  TFLITE_XNNPACK_GIT_TAG
+  "9d47c4a7fd08370a1d4eb191b6f01244b1240907"
+  CACHE STRING
+  "XNNPACK git revision used by the TFLite CMake build. Override to pin a specific revision for reproducible debugging."
+)
+
 OverridableFetchContent_Declare(
   xnnpack
   GIT_REPOSITORY https://github.com/google/XNNPACK
   # Sync with tensorflow/workspace2.bzl
-  GIT_TAG 9d47c4a7fd08370a1d4eb191b6f01244b1240907
+  GIT_TAG ${TFLITE_XNNPACK_GIT_TAG}
   GIT_PROGRESS TRUE
   PREFIX "${CMAKE_BINARY_DIR}"
   SOURCE_DIR "${CMAKE_BINARY_DIR}/xnnpack"
